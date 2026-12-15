@@ -1,27 +1,18 @@
 import Link from 'next/link';
 import { GlobeIcon } from 'lucide-react';
 import { ActionForm, Reveal, Submit } from '@/components/client';
-import { Empty, Field, Head, LinkButton, Mark, Panel, Row, Rows, Section } from '@/components/kit';
+import { Empty, Field, Head, LinkButton, Panel, Row, Rows, Section } from '@/components/kit';
 import { Badge } from '@/components/ui/badge';
+import { Findings, Page, Score, short } from '@/components/website';
 import { DEADLINE } from '@/law/requirements.js';
 import { settingsOf } from '@/lib/db.js';
 import { vendors } from '@/lib/map.js';
 import { requireUser } from '@/lib/session.js';
 import { day, dayTime, plural } from '@/lib/util.js';
-import { LOOKS, isOwn } from '@/lib/website.js';
+import { isOwn } from '@/lib/website.js';
 import { addFound, checkSite } from './actions.js';
 
 export const metadata = { title: 'Website check' };
-
-const short = (url) => url.replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/$/, '');
-const Page = ({ url }) => <a className="link" href={url} target="_blank" rel="noreferrer">{short(url)}</a>;
-const Pages = ({ list }) => list.length > 0 && <p>{list.map((url, i) => <span key={url}>{i > 0 && ', '}<Page url={url} /></span>)}</p>;
-const PARTS = [
-  ['gap', 'To fix', 'gap', 'To fix'],
-  ['partial', 'Look closer', 'partial', 'Look closer'],
-  ['unsure', 'Could not check', 'na', 'Could not check'],
-  ['met', 'Looks fine', 'met', 'Fine'],
-];
 
 export default async function WebsitePage() {
   const { db, org } = await requireUser();
@@ -29,7 +20,6 @@ export default async function WebsitePage() {
   const r = s.website;
   const listed = new Map(r ? (await vendors(db, org.id, true)).map((v) => [v.name, v.status === 'dismissed' ? 'You marked this as not used' : 'On your vendor list']) : []);
   const own = r && isOwn(r, s.site);
-  const by = Map.groupBy(r?.results || [], (x) => x.status);
   const fresh = r?.vendors.filter((v) => !listed.has(v.name)) || [];
   return (
     <>
@@ -45,31 +35,14 @@ export default async function WebsitePage() {
       {!r && <div className="mt-10"><Empty icon={GlobeIcon}>Nothing checked yet. Enter your website above.</Empty></div>}
 
       {r && (
-        <div className="mt-10 grid gap-0.5">
-          <p className="font-heading text-3xl leading-none font-semibold tracking-tight">{by.get('gap')?.length ? `${plural(by.get('gap').length, 'thing')} to fix` : 'Nothing to fix here'}</p>
-          <p className="text-muted-foreground">Nyasi read {plural(r.pages.length, 'page')}.{r.thin && ' This site is put together in the visitor’s browser, so much of it is not visible from outside.'}</p>
-          <p className="text-muted-foreground">{own ? <>This result counts on your <Link className="link" href="/dashboard">Overview</Link>.</> : <>This result does not count on your Overview, because your website in <Link className="link" href="/dashboard/settings">Settings</Link> is {short(s.site)}.</>}</p>
-          <Reveal label="Which pages?"><Pages list={r.pages} />{r.unread.length > 0 && <><p className="mb-0!">Found, but could not be read:</p><Pages list={r.unread} /></>}</Reveal>
+        <div className="mt-10">
+          <Score r={r}>
+            <p className="text-muted-foreground">{own ? <>This result counts on your <Link className="link" href="/dashboard">Overview</Link>.</> : <>This result does not count on your Overview, because your website in <Link className="link" href="/dashboard/settings">Settings</Link> is {short(s.site)}.</>}</p>
+          </Score>
         </div>
       )}
 
-      {r && PARTS.filter(([id]) => by.has(id)).map(([id, title, mark, word]) => (
-        <Section key={id} title={title} className="mt-8">
-          <Rows>
-            {by.get(id).map((x) => {
-              const look = LOOKS.find((l) => l.id === x.id);
-              return (
-                <Row key={x.id} cite={look.cite} title={look.title} end={<Mark status={mark}>{word}</Mark>}>
-                  <p>{x.note}</p>
-                  <Pages list={x.where} />
-                  {['gap', 'partial'].includes(id) && <p className="text-foreground">{x.fix || look.fix}</p>}
-                  {['gap', 'partial'].includes(id) && look.href && <LinkButton size="sm" className="mt-1 justify-self-start" href={look.href}>{look.go}</LinkButton>}
-                </Row>
-              );
-            })}
-          </Rows>
-        </Section>
-      ))}
+      {r && <Findings r={r} guide />}
 
       {r?.forms.length > 0 && (
         <Section title="What your forms ask for" lead="Each item needs a reason on your notice. If nothing needs it, stop asking." action={<LinkButton href="/dashboard/consent/purpose/new">Add a purpose</LinkButton>}>

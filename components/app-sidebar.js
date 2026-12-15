@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Building2Icon, ClipboardCheckIcon, DatabaseIcon, GlobeIcon, InboxIcon, LayoutDashboardIcon, LogOutIcon, SettingsIcon, ShieldAlertIcon, SquareCheckIcon } from 'lucide-react';
 import { isHere } from '@/components/client';
-import { Logo, SOURCE } from '@/components/kit';
+import { Logo, SourceLink } from '@/components/kit';
 import { LogOut } from '@/components/log-out';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Separator } from '@/components/ui/separator';
@@ -72,7 +72,7 @@ export function AppSidebar({ company, person, counts }) {
           <SidebarMenuItem><LogOut render={SidebarMenuButton} className="h-9 gap-2.5 px-2.5 [&_svg]:text-muted-foreground"><LogOutIcon aria-hidden="true" /><span>Log out</span></LogOut></SidebarMenuItem>
         </SidebarMenu>
         <p className="truncate px-2.5 text-xs text-muted-foreground" title={person}>{person}</p>
-        <p className="px-2.5 pb-1 text-xs text-muted-foreground"><a className="link" href={SOURCE} target="_blank" rel="noreferrer">Source code</a></p>
+        <p className="px-2.5 pb-1 text-xs text-muted-foreground"><SourceLink /></p>
       </SidebarFooter>
     </Sidebar>
   );

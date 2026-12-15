@@ -105,10 +105,23 @@ Put these in `.env.local`, or in a file called `.env`, in this folder. All are o
 | `MAIL_FROM` | The sender, such as `Privacy <privacy@yourcompany.in>` | `privacy@localhost` |
 | `ALLOW_SIGNUP` | Set to `false` once your company exists. Nobody can then add another | `true` |
 | `TRUST_PROXY` | Set to `true` behind a proxy, so limits count real visitors | `false` |
+| `PUBLIC_SITE` | `true` shows only the home page and the website check, for anyone | `true` on Vercel, `false` elsewhere |
 
 Write `@` as `%40` inside `SMTP_URL`. Many mailboxes you already pay for or use for free offer SMTP with an app password.
 
-## Putting it online
+## Show it on Vercel
+
+On [Vercel](https://vercel.com), Nyasi becomes a small public site by itself: the home page and the website check, for anyone to try. It has no logins and no database, so there are no keys to add.
+
+1. In Vercel, choose **Add New**, then **Project**, and import your copy of this repository.
+2. Leave every setting as it is and choose **Deploy**.
+
+- It saves nothing. The website check counts visitors and websites in memory, so that nobody can use it to flood a site: 10 checks an hour for one visitor, 6 for one website. Vercel may run several copies, and each one counts for itself. If someone still misuses it, add a rate limit for `/check` in Vercel's firewall.
+- It runs in Mumbai, set in `vercel.json`.
+- Vercel's free plan is for personal and non-commercial use. Read its [terms](https://vercel.com/legal/terms) before you use it for a business.
+- To try this version on your own computer, set `PUBLIC_SITE=true`, build, and start Nyasi. `PUBLIC_SITE=false` turns it off on Vercel.
+
+## Putting the full Nyasi online
 
 - Use a host that keeps Node running. Serverless hosts such as Vercel stop it between visits, so waiting emails and the daily clean-up would not run.
 - If the host does not keep files, use Supabase and set `NYASI_MASTER_KEY` to the text in your `master.key`.

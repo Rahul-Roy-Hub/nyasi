@@ -1,16 +1,18 @@
 import { ChevronRightIcon, ClipboardCheckIcon, DatabaseIcon, GlobeIcon, InboxIcon, ShieldAlertIcon, ShieldCheckIcon, SquareCheckIcon } from 'lucide-react';
 import { Code } from '@/components/client';
 import { BreachExample, MapExample, NoticeExample, ReportExample, RequestExample, WebsiteExample } from '@/components/home';
-import { LinkButton, Logo, Mark, SOURCE } from '@/components/kit';
+import { GitHubMark, LinkButton, Logo, Mark, SHARE, SOURCE, SourceLink } from '@/components/kit';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BOARD_REPORT_HOURS, CERTIN_HOURS, DEADLINE, GROUPS, REQUIREMENTS } from '@/law/requirements.js';
 import { getApp } from '@/lib/app.js';
 import { CONFIRM_DAYS } from '@/lib/requests.js';
+import { publicSite } from '@/lib/site.js';
 import { day, daysUntil } from '@/lib/util.js';
 import { VENDORS } from '@/scanner/vendors.js';
 
-export const metadata = { title: { absolute: 'Nyasi: get your startup ready for the DPDP Act' }, description: 'Check your website and code against India’s data protection law. Nyasi gives small teams a consent notice, a data request page, breach reports and a readiness report.' };
+const TITLE = 'Nyasi: get your startup ready for the DPDP Act';
+export const metadata = { title: { absolute: TITLE }, openGraph: { title: TITLE, description: 'Check your website against India’s data protection law and see what to fix. Free and open source.', siteName: 'Nyasi', type: 'website', url: '/', images: [SHARE] }, twitter: { card: 'summary_large_image' }, description: 'Check your website and code against India’s data protection law. Nyasi gives small teams a consent notice, a data request page, breach reports and a readiness report.' };
 
 const LAW = [['The DPDP Act, 2023', 'https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf'], ['The DPDP Rules, 2025', 'https://dpdpa.com/DPDP_Rules_2025_English_only.pdf']];
 const NAV = [['Does it apply to you?', '#who'], ['What it does', '#parts'], ['The law', '#law'], ['Your data', '#data'], ['Questions', '#questions']];
@@ -72,7 +74,7 @@ const YOURS = [
 
 const QUESTIONS = [
   ['Will Nyasi make us compliant?', 'No software can promise that. Nyasi shows what is missing, gives you the tools for the engineering work, and keeps the proof. Some points depend on how your team works, and some need a lawyer.'],
-  ['Do we need a developer?', 'Not for the website check, data requests or breach reports. You need someone who can run a command for the code scan, and someone who can edit your website for the consent notice.'],
+  ['Do we need a developer?', 'Someone has to install Nyasi and run the code scan, which takes a few commands. Someone who can edit your website adds the consent notice. The website check, data requests and breach reports need no code.'],
   ['We already have a cookie banner. Is that enough?', 'Often not. The law asks for a notice that lists each item of personal data and what you use it for, and a separate yes for each purpose. Many cookie banners only ask about cookies.'],
   ['Does the scan send our code anywhere?', 'No. It runs on your computer and saves a file with names, places and the problems it found. Nothing is sent until you add that file to Nyasi yourself.'],
   ['What about people who signed up before the law applies?', 'You have to send them the new notice as soon as you reasonably can. Nyasi keeps this on your list until you say when and how you did it.'],
@@ -135,7 +137,7 @@ const Part = ({ cite, Icon, title, text, Shown, points }) => (
 // The login pages carry different security rules, so links to them load a whole new page.
 export default function HomePage() {
   const days = daysUntil(DEADLINE);
-  const { allowSignup } = getApp();
+  const allowSignup = !publicSite && getApp().allowSignup;
   const worked = REQUIREMENTS.filter((r) => r.how === 'auto').length;
   return (
     <div className="text-base">
@@ -143,7 +145,7 @@ export default function HomePage() {
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <span className="flex items-center gap-2.5 font-heading text-base font-semibold"><Logo />Nyasi</span>
           <nav className="flex gap-5 text-sm max-lg:hidden" aria-label="On this page">{NAV.map(([label, href]) => <a key={href} href={href} className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{label}</a>)}</nav>
-          <nav className="flex gap-1.5" aria-label="Account"><LinkButton variant="ghost" className="hover:bg-sidebar-accent" external href="/login">Log in</LinkButton>{allowSignup && <LinkButton variant="default" className="max-sm:hidden" external href="/signup">Create an account</LinkButton>}</nav>
+          <nav className="flex gap-1.5" aria-label={publicSite ? 'Try it' : 'Account'}>{publicSite ? <><LinkButton variant="ghost" className="hover:bg-sidebar-accent max-sm:hidden" external href={SOURCE} target="_blank" rel="noreferrer"><GitHubMark data-icon="inline-start" />Source code</LinkButton><LinkButton variant="default" href="/check">Check my website</LinkButton></> : <LinkButton variant="ghost" className="hover:bg-sidebar-accent" external href="/login">Log in</LinkButton>}{allowSignup && <LinkButton variant="default" className="max-sm:hidden" external href="/signup">Create an account</LinkButton>}</nav>
         </header>
         <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-12 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:pt-16 lg:pb-24">
           <div className="grid gap-6">
@@ -151,9 +153,11 @@ export default function HomePage() {
             <h1 className="max-w-xl text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Get your startup ready for India’s data protection law</h1>
             <p className="max-w-lg text-muted-foreground">Nyasi checks your website and your code against the DPDP Act, shows what is missing, and gives you the tools to fix it: a consent notice, a data request page and breach reports. It is made for small teams without a lawyer on staff.</p>
             <div className="flex flex-wrap gap-2.5">
+              {publicSite && <LinkButton variant="default" className="h-11 px-5 text-base" href="/check">Check my website</LinkButton>}
               {allowSignup && <LinkButton variant="default" className="h-11 px-5 text-base" external href="/signup">Create an account</LinkButton>}
               <LinkButton external className="h-11 px-5 text-base" href="#parts">See what it does</LinkButton>
             </div>
+            {publicSite && <p className="text-sm text-muted-foreground">The website check is free and needs no account.</p>}
             {allowSignup && <p className="text-sm text-muted-foreground">Start with your website address. The first check needs no code.</p>}
           </div>
           <div className="text-sm"><Preview /></div>
@@ -203,7 +207,7 @@ export default function HomePage() {
         </Band>
 
         <Band id="setup" tint>
-          <H2>How you set it up</H2>
+          <div className="grid gap-3"><H2>How you set it up</H2>{publicSite && <Lead>The website check works right here. For everything else, you run Nyasi on your own computer or server. The steps are <Out href={`${SOURCE}#readme`}>on GitHub</Out>.</Lead>}</div>
           <ol className="grid gap-x-12 gap-y-10 md:grid-cols-2">
             {STEPS.map(([title, text, code, example], i) => (
               <li key={title} className="grid min-w-0 content-start gap-3 border-t-2 border-primary pt-4">
@@ -216,7 +220,7 @@ export default function HomePage() {
         </Band>
 
         <Band id="data">
-          <div className="grid gap-3"><H2>Where your data stays</H2><Lead>What stays on your side, what Nyasi keeps, and what other companies receive.</Lead></div>
+          <div className="grid gap-3"><H2>Where your data stays</H2><Lead>What stays on your side, what Nyasi keeps, and what other companies receive.{publicSite && ' This is about the full Nyasi, which you run yourself. The website check on this site does not save the address you type or the result.'}</Lead></div>
           <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
             {CUSTODY.map(([title, items]) => <div key={title} className="grid content-start gap-4"><h3 className="border-b pb-3 text-lg font-semibold">{title}</h3><ul className="grid gap-4 text-muted-foreground">{items.map((x) => { const at = x.indexOf('. ') + 1 || x.length; return <li key={x}><span className="text-foreground">{x.slice(0, at)}</span>{x.slice(at)}</li>; })}</ul></div>)}
           </div>
@@ -234,10 +238,10 @@ export default function HomePage() {
             <H2>Questions people ask</H2>
             <div className="border-t">{QUESTIONS.map(([q, a], i) => <Fold key={q} title={q} open={i === 0}><p>{a}</p></Fold>)}</div>
           </div>
-          {allowSignup && (
+          {(publicSite || allowSignup) && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-xl bg-primary p-7 text-primary-foreground sm:p-10">
-              <div className="grid gap-1.5"><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Find out where you stand</h2><p className="max-w-lg opacity-90">Type in your website address, and Nyasi fills in the first answers for you.</p></div>
-              <LinkButton className="h-11 border-transparent bg-primary-foreground px-5 text-base text-primary hover:bg-primary-foreground/90 hover:text-primary dark:bg-primary-foreground dark:hover:bg-primary-foreground/90" external href="/signup">Create an account</LinkButton>
+              <div className="grid gap-1.5"><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Find out where you stand</h2><p className="max-w-lg opacity-90">{publicSite ? 'Type in your website address and see what to fix first.' : 'Type in your website address, and Nyasi fills in the first answers for you.'}</p></div>
+              <LinkButton className="h-11 border-transparent bg-primary-foreground px-5 text-base text-primary hover:bg-primary-foreground/90 hover:text-primary dark:bg-primary-foreground dark:hover:bg-primary-foreground/90" external href={publicSite ? '/check' : '/signup'}>{publicSite ? 'Check my website' : 'Create an account'}</LinkButton>
             </div>
           )}
         </Band>
@@ -245,8 +249,8 @@ export default function HomePage() {
 
       <footer className="border-t bg-sidebar text-sm">
         <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="grid content-start gap-3"><span className="flex items-center gap-2.5 font-heading text-base font-semibold"><Logo />Nyasi</span><p className="max-w-sm text-muted-foreground">This is software, not legal advice. Ask a lawyer about the parts that depend on your business.</p><p className="text-muted-foreground">Free and open source. <Out href={SOURCE}>Source code</Out></p></div>
-          {[['On this page', NAV.map(([label, href]) => <a key={href} className="link" href={href}>{label}</a>)], ['The law', LAW.map(([label, href]) => <Out key={href} href={href}>{label}</Out>)], ['Account', [<a key="in" className="link" href="/login">Log in</a>, allowSignup && <a key="up" className="link" href="/signup">Create an account</a>]]].map(([title, links]) => (
+          <div className="grid content-start gap-3"><span className="flex items-center gap-2.5 font-heading text-base font-semibold"><Logo />Nyasi</span><p className="max-w-sm text-muted-foreground">This is software, not legal advice. Ask a lawyer about the parts that depend on your business.</p><p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">Free and open source.<SourceLink /></p></div>
+          {[['On this page', NAV.map(([label, href]) => <a key={href} className="link" href={href}>{label}</a>)], ['The law', LAW.map(([label, href]) => <Out key={href} href={href}>{label}</Out>)], publicSite ? ['Try it', [<a key="check" className="link" href="/check">Check your website</a>, <SourceLink key="code">Get the code</SourceLink>]] : ['Account', [<a key="in" className="link" href="/login">Log in</a>, allowSignup && <a key="up" className="link" href="/signup">Create an account</a>]]].map(([title, links]) => (
             <nav key={title} aria-label={title} className="grid content-start justify-items-start gap-2.5"><h2 className="font-sans font-medium">{title}</h2>{links}</nav>
           ))}
         </div>

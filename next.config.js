@@ -1,3 +1,5 @@
+import { FULL_ONLY, publicSite } from './lib/site.js';
+
 /** @type {import('next').NextConfig} */
 export default {
   poweredByHeader: false,
@@ -11,6 +13,9 @@ export default {
     // Scan files can be a few megabytes for a large codebase.
     serverActions: { bodySizeLimit: '10mb' },
     agentUpgrade: false,
+  },
+  async redirects() {
+    return publicSite ? [{ source: `/:page(${FULL_ONLY.join('|')})/:rest*`, destination: '/', permanent: false }] : [];
   },
   async headers() {
     return [

@@ -3,7 +3,7 @@ import http from 'node:http';
 import { after, before, test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { isPublic, readPublic, webAddress } from '../lib/public-page.js';
-import { checkWebsite, LOOKS, readPage } from '../lib/website.js';
+import { checkWebsite, LOOKS, readPage, verdict } from '../lib/website.js';
 
 // ---------------------------------------------------------------- The reader
 test('addresses inside a network are not public', () => {
@@ -230,4 +230,23 @@ test('long hostile words do not slow the checks down', async () => {
   await check({ '/': page(`<a href="/privacy">Privacy</a><p>${'request '.repeat(40_000)}</p><p>${'within '.repeat(30_000)}</p>`, `<script>${'https://a'.repeat(20_000)}</script><script>self.__next_f.push(["${'https://'.repeat(20_000)}"])</script>`),
     '/privacy': page(`<p>${'consent you can '.repeat(20_000)}</p><p>${'within in (9'.repeat(20_000)}</p>`) });
   assert.ok(performance.now() - t < 8000, String(performance.now() - t));
+});
+
+test('a site that could not be read does not get a clean result', () => {
+  const of = (...list) => verdict(list.flatMap(([status, n]) => Array.from({ length: n }, () => ({ status }))));
+  assert.equal(of(['unsure', 9], ['met', 1]), 'Nyasi could not check most of this site');
+  assert.equal(of(['gap', 1], ['unsure', 9]), '1 thing to fix');
+  assert.equal(of(['partial', 2], ['met', 8]), '2 things to look at');
+  assert.equal(of(['met', 8], ['unsure', 2]), 'Nothing to fix on these pages');
+});
+
+test('an ordinary address for questions counts, if it is on the privacy page', async () => {
+  const policy = (line) => page(`<p>This page says how we use your personal data.</p>${line}`);
+  const site = (line) => check({ '/': page('<a href="/privacy">Privacy</a><p>Questions about an order? Email sales@tea.example.org</p>'), '/privacy': policy(line) });
+  const asked = await site('<p>Questions about this policy? Email support@tea.example.org.</p>');
+  assert.equal(asked.status.contact, 'met');
+  assert.match(asked.note.contact, /Email support@tea\.example\.org/);
+  assert.equal((await site('<h2>Contact us</h2><p>Tea Co, Pune</p><p>hello@tea.example.org</p>')).status.contact, 'met');
+  assert.equal((await site('<p>For any concerns, write to [email&#160;protected]</p>')).status.contact, 'met');
+  assert.equal((await site('<p>Follow us @tea on social media.</p>')).status.contact, 'gap', 'an address for orders on another page does not count');
 });

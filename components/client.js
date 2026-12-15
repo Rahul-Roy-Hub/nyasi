@@ -41,6 +41,7 @@ export function ActionForm({ action, children, clear = false, className, ...rest
         {typeof state?.ok === 'string' && !busy && <Alert variant="success" role="status" className="ok col-span-full w-full"><CircleCheckIcon aria-hidden="true" /><AlertDescription>{state.ok}</AlertDescription></Alert>}
         {state?.secret && !busy && <Code text={state.secret} />}
       </form>
+      {!busy && state?.below}
     </FormContext>
   );
 }
@@ -49,6 +50,19 @@ export function ActionForm({ action, children, clear = false, className, ...rest
 export function Submit({ children, className, disabled, size = 'lg', ...rest }) {
   const { busy } = useContext(FormContext);
   return <Button type="submit" size={size} disabled={disabled || busy} focusableWhenDisabled={busy} className={cn('justify-self-start', size === 'lg' && 'px-3.5', className)} {...rest}>{busy && <Spinner data-icon="inline-start" />}{children}</Button>;
+}
+
+/** Words that show while the form around them waits for its answer. */
+export function Busy({ children }) {
+  const { busy } = useContext(FormContext);
+  return <p role="status" className="col-span-full text-muted-foreground empty:hidden">{busy && children}</p>;
+}
+
+/** Something new further down the page. Moves there, so nobody has to look for it. */
+export function Arrive({ label, className, children }) {
+  const box = useRef(null);
+  useEffect(() => { box.current.focus({ preventScroll: true }); box.current.scrollIntoView({ block: 'start' }); }, []);
+  return <section ref={box} tabIndex={-1} aria-label={label} className={cn('scroll-mt-4 outline-none', className)}>{children}</section>;
 }
 
 /** A button that asks once more before it sends the form around it. */

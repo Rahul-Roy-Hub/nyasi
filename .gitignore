@@ -17,6 +17,7 @@ nyasi-scan*.html
 node_modules/
 .next/
 .clerk/
+.vercel/
 .claude/
 supabase/.temp/
 supabase/.branches/

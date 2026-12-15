@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { Logo, SOURCE } from '@/components/kit';
+import { Logo, SourceLink } from '@/components/kit';
 import { Card, CardContent } from '@/components/ui/card';
 
 /** A page without the dashboard menu. `brand` shows the kit's own mark; public pages show the company's name instead. */
@@ -18,7 +18,7 @@ export const Bare = ({ top, brand = false, wide, title, lead, action, children }
           </CardContent>
         </Card>
       </main>
-      <footer className="px-1 text-xs text-muted-foreground print:hidden">Made with Nyasi, which is free and open source. <a className="link" href={SOURCE} target="_blank" rel="noreferrer">Source code</a></footer>
+      <footer className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-xs text-muted-foreground print:hidden">Made with Nyasi, which is free and open source.<SourceLink /></footer>
     </div>
   </div>
 );

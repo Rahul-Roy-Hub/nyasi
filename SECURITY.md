@@ -22,4 +22,4 @@ Fixes go into the newest version only, so update before you report.
 
 - Keep `master.key`, or `NYASI_MASTER_KEY`, private and in a different place from your backups.
 - Keep `.env.local` out of version control. `.gitignore` already does this.
-- Follow [Putting it online](README.md#putting-it-online) before you open it to the internet.
+- Follow [Putting the full Nyasi online](README.md#putting-the-full-nyasi-online) before you open it to the internet.
