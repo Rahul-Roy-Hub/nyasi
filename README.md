@@ -200,6 +200,5 @@ Fixes and translations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 | Nyasi itself | [AGPL-3.0](LICENSE) | Use it and change it for free. If others use your changed version, over the internet too, give them its source code: put its address in `SOURCE` in `components/kit.js`, and every page links to it |
 | The consent notice, in `public/sdk/` | [MIT](public/sdk/LICENSE) | Put it in any website or app, open or closed |
 | The scanner, in `scanner/` | [MIT](scanner/LICENSE) | Use it in any project, open or closed |
-| The [shadcn/ui](https://ui.shadcn.com) components, in `components/ui/`, `hooks/` and `app/shadcn.css` | [MIT](components/ui/LICENSE) | Made by shadcn, not by us |
 
 Adding the consent notice to your site, or calling Nyasi from your own server, does not put your code under the AGPL.
