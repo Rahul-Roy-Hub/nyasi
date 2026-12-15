@@ -1,0 +1,11 @@
+{
+  "name": "nyasi-scan",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Maps personal data in your database schema and code for DPDP Act readiness. Runs locally, no dependencies.",
+  "bin": { "nyasi-scan": "cli.js" },
+  "exports": "./scan.js",
+  "files": ["*.js"],
+  "engines": { "node": ">=22" }
+}

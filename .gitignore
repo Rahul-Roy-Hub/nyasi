@@ -1,0 +1,22 @@
+# Secrets. Only the empty sample is shared.
+.env*
+!.env.example
+master.key
+
+# Personal data: the built-in database, backups and scan results
+data/
+backups/
+*.gz
+*.db
+*.db-wal
+*.db-shm
+nyasi-scan*.json
+nyasi-scan*.html
+
+# Made by tools on this computer
+node_modules/
+.next/
+.clerk/
+.claude/
+supabase/.temp/
+supabase/.branches/

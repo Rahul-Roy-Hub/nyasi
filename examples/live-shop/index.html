@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Chai &amp; Co</title>
+
+  <!-- The whole integration: one tag for the notice, and the tracker held back below. -->
+  <script type="module" src="{{kit}}/sdk/nyasi.js" data-nyasi-key="{{key}}"></script>
+  <script type="text/plain" data-nyasi-purpose="site-analytics" src="/tracker.js"></script>
+
+  <style>
+    :root { --nyasi-accent: #7a3b12; }
+    body { margin: 0; background: #fbf6ee; color: #33210f; font: 16px/1.6 Georgia, "Noto Serif", serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 56px 24px 140px; }
+    h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; margin: 32px 0; }
+    td { border-top: 1px solid #dccdb5; padding: 12px 0; } td:last-child { text-align: right; }
+    button { font: inherit; background: #7a3b12; color: #fff; border: 0; border-radius: 4px; padding: 9px 16px; cursor: pointer; }
+    a { color: #7a3b12; } footer { border-top: 1px solid #dccdb5; padding-top: 16px; display: flex; gap: 20px; flex-wrap: wrap; }
+    .state { background: #f1e6d3; padding: 12px 16px; border-radius: 4px; font: 14px/1.5 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chai &amp; Co</h1>
+    <p>Loose-leaf tea from Assam and the Nilgiris. This shop is a demo, and nothing here is for sale.</p>
+    <table><tbody>
+      <tr><td>Assam breakfast, 250 g</td><td>₹320</td></tr>
+      <tr><td>Nilgiri frost tea, 100 g</td><td>₹450</td></tr>
+      <tr><td>Masala chai mix, 200 g</td><td>₹280</td></tr>
+    </tbody></table>
+    <p class="state"><span id="tracker">Analytics is off</span><br><span id="who">Not signed in</span></p>
+    <p><button id="sign-in" type="button">Sign in as a customer</button></p>
+    <footer><a href="#" data-nyasi-open>Your data choices</a><a href="{{requests}}">See, correct or delete your data</a></footer>
+  </main>
+  <script>
+    document.getElementById('sign-in').addEventListener('click', async () => {
+      const { user, sig } = await (await fetch('/me')).json();
+      await Nyasi.identify(user, sig);
+      document.getElementById('who').textContent = 'Signed in as ' + user;
+    });
+  </script>
+</body>
+</html>

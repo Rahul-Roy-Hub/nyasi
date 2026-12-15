@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+@import "@clerk/ui/themes/shadcn.css";
+
+/* Modelled on the Indian office note sheet: pale green paper, a ruled margin for
+   references, violet stamp ink for anything you can act on. The names are the ones
+   shadcn/ui expects, so its components pick these colours up. */
+:root {
+  color-scheme: light dark;
+  --radius: 0.625rem;
+  --background: #fbfcf9;
+  --foreground: #18231c;
+  --card: #ffffff;
+  --card-foreground: #18231c;
+  --popover: #ffffff;
+  --popover-foreground: #18231c;
+  --primary: #43409c;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eee2;
+  --secondary-foreground: #18231c;
+  --muted: #eef3eb;
+  --muted-foreground: #55645a;
+  --accent: #ecebf8;
+  --accent-foreground: #322f7d;
+  --destructive: #b12a22;
+  --success: #1e7446;
+  --success-soft: #e4f2e8;
+  --warning: #8f5405;
+  --warning-soft: #fbf0dc;
+  --border: #d8e1d4;
+  --input: #87958b;
+  --ring: #43409c;
+  --margin: #d8a29b;
+  --logo: #43409c;
+  --logo-key: #f6c469;
+  --sidebar: #e6eee2;
+  --sidebar-foreground: #18231c;
+  --sidebar-primary: #43409c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fbfcf9;
+  --sidebar-accent-foreground: #18231c;
+  --sidebar-border: #cfdacb;
+  --sidebar-ring: #43409c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131a15;
+    --foreground: #e8eee9;
+    --card: #19221c;
+    --card-foreground: #e8eee9;
+    --popover: #1d2720;
+    --popover-foreground: #e8eee9;
+    --primary: #b3b0f5;
+    --primary-foreground: #16163a;
+    --secondary: #26332a;
+    --secondary-foreground: #e8eee9;
+    --muted: #202b24;
+    --muted-foreground: #a3b1a7;
+    --accent: #26264a;
+    --accent-foreground: #d5d3fb;
+    --destructive: #f29b93;
+    --success: #79cf9d;
+    --success-soft: #1b3325;
+    --warning: #e6b062;
+    --warning-soft: #37290f;
+    --border: #2e3b33;
+    --input: #6c7c71;
+    --ring: #b3b0f5;
+    --margin: #7d4d48;
+    --logo: #5c58c6;
+    --sidebar: #0d120f;
+    --sidebar-foreground: #e8eee9;
+    --sidebar-primary: #b3b0f5;
+    --sidebar-primary-foreground: #16163a;
+    --sidebar-accent: #202b24;
+    --sidebar-accent-foreground: #e8eee9;
+    --sidebar-border: #2e3b33;
+    --sidebar-ring: #b3b0f5;
+  }
+}
+
+@theme inline {
+  --font-sans: "Noto Sans Variable", "Noto Sans", "Nirmala UI", system-ui, sans-serif;
+  --font-heading: "Anek Latin Variable", "Noto Sans Variable", "Nirmala UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-margin: var(--margin);
+  --color-logo: var(--logo);
+  --color-logo-key: var(--logo-key);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent; }
+  html { @apply font-sans; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground text-sm leading-relaxed; }
+  h1, h2, h3 { @apply font-heading text-balance; }
+  code { @apply font-mono text-[0.92em]; }
+  button:not(:disabled), summary, [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+/* A link inside a sentence. */
+@utility link { @apply rounded-sm text-primary underline decoration-primary/40 underline-offset-4 outline-none hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50; }
+
+/* The ruled sheet: references in the margin, the matter on the right. It goes by the
+   room the list has, not the screen, because the sidebar takes some. Same 36rem as the
+   `@xl:` classes in Row. */
+@utility ruled {
+  @container (width >= 36rem) {
+    background-image: linear-gradient(to right, transparent 9.5rem, var(--margin) 9.5rem, var(--margin) calc(9.5rem + 1px), transparent calc(9.5rem + 1px));
+  }
+}
+
+/* Nominee questions appear only for a nomination. Browsers without :has() always show them. */
+@supports selector(:has(a)) {
+  form:not(:has([value="nomination"]:checked)) .nominee { display: none; }
+}
+
+@media print {
+  :root { color-scheme: light; --background: #fff; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  h2 { break-after: avoid; }
+  li, tr { break-inside: avoid; }
+}

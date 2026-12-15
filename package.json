@@ -1,0 +1,45 @@
+{
+  "name": "nyasi",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": "github:Rahul-Roy-Hub/nyasi",
+  "type": "module",
+  "description": "DPDP Act readiness for small Indian startups: scanner, consent SDK, data requests, breach workflow and readiness report.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 4100",
+    "build": "node node_modules/next/dist/bin/next build",
+    "start": "node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 4100",
+    "demo": "node examples/demo.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/backup.js --restore",
+    "scan": "node --disable-warning=ExperimentalWarning scanner/cli.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@clerk/nextjs": "^7.15.1",
+    "@clerk/ui": "^1.47.6",
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "htmlparser2": "^12.0.0",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "supabase": "^3.6.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
