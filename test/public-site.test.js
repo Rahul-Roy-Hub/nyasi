@@ -4,7 +4,7 @@ import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { isRefused } from '../lib/consent.js';
 import { publicChecker } from '../lib/public-check.js';
-import { FULL_ONLY, isPublicSite } from '../lib/site.js';
+import { addressOf, FULL_ONLY, isPublicSite } from '../lib/site.js';
 
 const refused = (words) => (err) => isRefused(err) && words.test(err.message);
 
@@ -13,6 +13,15 @@ test('Vercel gets the public site, and everyone else the full Nyasi', () => {
   assert.equal(isPublicSite({ VERCEL: '1' }), true);
   assert.equal(isPublicSite({ PUBLIC_SITE: 'true' }), true);
   assert.equal(isPublicSite({ PUBLIC_SITE: 'false', VERCEL: '1' }), false);
+});
+
+test('a shared link points to the address the visitor used', () => {
+  const at = (env, host, open) => addressOf(env, host, open).href;
+  assert.equal(at({}, 'nyasi.example.app', true), 'https://nyasi.example.app/');
+  assert.equal(at({}, 'localhost:4100', true), 'http://localhost:4100/');
+  assert.equal(at({ BASE_URL: 'https://privacy.example.in' }, 'other.example', true), 'https://privacy.example.in/');
+  assert.equal(at({}, 'other.example', false), 'http://localhost:4100/', 'the full Nyasi goes by BASE_URL only');
+  for (const bad of [null, '', 'a b', '%']) assert.equal(at({}, bad, true), 'http://localhost:4100/');
 });
 
 test('the public site cannot open a database', () => {

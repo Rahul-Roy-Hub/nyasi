@@ -16,6 +16,8 @@ Nyasi (न्यासी, "trustee") is a set of tools that helps a small India
 | Breach workflow | 72-hour clock, the CERT-In step, drafts of all three reports, and a practice mode |
 | Readiness report | A private link or PDF for investors and buyers |
 
+**Try it:** the website check is free at [nyasi-dpdp.vercel.app](https://nyasi-dpdp.vercel.app/check), with no account.
+
 This is software, not legal advice. [docs/LAW.md](docs/LAW.md) lists what each requirement is based on and what still needs a lawyer.
 
 ## Get the code
