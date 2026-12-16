@@ -1,8 +1,6 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
-    <img alt="Nyasi" src="docs/brand/logo.svg" height="56">
-  </picture>
+  <img alt="" src="https://raw.githubusercontent.com/Rahul-Roy-Hub/nyasi/main/docs/brand/icon-rounded.png" height="40" align="top">
+  Nyasi
 </h1>
 
 Nyasi (न्यासी, "trustee") is a set of tools that helps a small Indian startup get ready for the Digital Personal Data Protection Act, 2023 and its Rules, 2025. It costs nothing to run on your own computer. Logins go through [Clerk](https://clerk.com), which is free for up to 50,000 users. Your data stays on that computer, or goes into your own [Supabase](https://supabase.com) database if you connect one. The name is close to the law's own word for a company that holds personal data: a Data Fiduciary.
